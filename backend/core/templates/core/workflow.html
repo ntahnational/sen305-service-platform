@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+
+{% block title %}Workflow | VUA ServiceDesk{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Lifecycle</p>
+    <h1>Request Workflow Stages</h1>
+    <p>Every maintenance request moves through the following stages from submission to resolution:</p>
+</section>
+
+<section>
+    <ul class="role-list">
+        {% for stage in stages %}
+            <li>{{ stage }}</li>
+        {% empty %}
+            <li>No workflow stages defined.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}
