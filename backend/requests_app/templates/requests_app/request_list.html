@@ -1,0 +1,52 @@
+﻿{% extends "core/base.html" %}
+
+{% block title %}Service Requests - VUA ServiceDesk{% endblock %}
+
+{% block content %}
+<h1>Service Requests</h1>
+<p><a href="{% url 'requests:create' %}">+ New Request</a></p>
+
+<form method="get">
+    <label for="id_q">Search</label>
+    <input id="id_q" type="text" name="q" value="{{ query }}">
+
+    <label for="id_status">Status</label>
+    <select id="id_status" name="status">
+        <option value="">All</option>
+        {% for value, label in status_choices %}
+        <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Filter</button>
+    {% if query or selected_status %}
+    <a href="{% url 'requests:list' %}">Reset</a>
+    {% endif %}
+</form>
+
+{% if page_obj.object_list %}
+<ul>
+    {% for item in page_obj %}
+    <li>
+        <a href="{% url 'requests:detail' item.id %}">{{ item.title }}</a>
+        — {{ item.get_status_display }}
+        (<a href="{% url 'requests:update' item.id %}">Edit</a>)
+    </li>
+    {% endfor %}
+</ul>
+
+{% if page_obj.has_other_pages %}
+<nav aria-label="Pagination">
+    {% if page_obj.has_previous %}
+    <a href="?page={{ page_obj.previous_page_number }}{% if selected_status %}&status={{ selected_status }}{% endif %}{% if query %}&q={{ query }}{% endif %}">Previous</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+    <a href="?page={{ page_obj.next_page_number }}{% if selected_status %}&status={{ selected_status }}{% endif %}{% if query %}&q={{ query }}{% endif %}">Next</a>
+    {% endif %}
+</nav>
+{% endif %}
+{% else %}
+<p>No service requests found.</p>
+{% endif %}
+{% endblock %}
