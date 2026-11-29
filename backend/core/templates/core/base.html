@@ -1,4 +1,4 @@
-{% load static %}
+﻿{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,15 +11,30 @@
     <header class="site-header">
         <div class="container nav-row">
             <a class="brand" href="{% url 'core:home' %}">VUA ServiceDesk</a>
-<nav aria-label="Primary navigation">
-    <a href="{% url 'core:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page" class="active-link"{% endif %}>Home</a>
-    <a href="{% url 'core:about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page" class="active-link"{% endif %}>About</a>
-    <a href="{% url 'core:contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page" class="active-link"{% endif %}>Contact</a>
-    <a href="{% url 'core:workflow' %}" {% if request.resolver_match.url_name == 'workflow' %}aria-current="page" class="active-link"{% endif %}>Workflow</a>
-</nav>
+            <nav aria-label="Primary navigation">
+                <a href="{% url 'core:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page" class="active-link"{% endif %}>Home</a>
+                <a href="{% url 'core:about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page" class="active-link"{% endif %}>About</a>
+                <a href="{% url 'core:contact' %}" {% if request.resolver_match.url_name == 'contact' %}aria-current="page" class="active-link"{% endif %}>Contact</a>
+                <a href="{% url 'core:workflow' %}" {% if request.resolver_match.url_name == 'workflow' %}aria-current="page" class="active-link"{% endif %}>Workflow</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'requests:list' %}">Requests</a>
+                <form method="post" action="{% url 'logout' %}" class="nav-form">
+                    {% csrf_token %} <button type="submit">Sign out</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}">Sign in</a>
+                {% endif %}
+            </nav>
         </div>
     </header>
     <main class="container">
+        {% if messages %}
+        <div class="messages" aria-live="polite">
+        {% for message in messages %}
+        <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+        </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
